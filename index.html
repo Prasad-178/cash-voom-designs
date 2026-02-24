@@ -3,1059 +3,944 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cashmere // VoomCall — The First Voice Layer of Audius</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Cashmere — The Voice Layer of Audius</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #111118;
-            --bg-card: #16161f;
-            --bg-card-hover: #1c1c28;
-            --border: #2a2a3a;
-            --text-primary: #f0f0f5;
-            --text-secondary: #8888a0;
-            --text-muted: #5a5a70;
-            --accent-purple: #8b5cf6;
-            --accent-cyan: #06d6a0;
-            --accent-pink: #ec4899;
-            --accent-orange: #f59e0b;
-            --accent-blue: #3b82f6;
-            --solana-green: #14f195;
-            --solana-purple: #9945ff;
-            --audius-purple: #7e1bcc;
-            --gradient-primary: linear-gradient(135deg, #9945ff 0%, #14f195 100%);
-            --gradient-hero: linear-gradient(135deg, #8b5cf6 0%, #06d6a0 50%, #ec4899 100%);
+            --gold: #d4a853;
+            --gold-light: #f0d48a;
+            --gold-dark: #b8892e;
+            --gold-muted: #8a7244;
+            --cream: #faf3e0;
+            --bg: #0c0b09;
+            --bg-elevated: #141310;
+            --bg-card: #1a1916;
+            --bg-card-alt: #1f1d18;
+            --border: rgba(212, 168, 83, 0.12);
+            --border-strong: rgba(212, 168, 83, 0.25);
+            --text: #ede8dc;
+            --text-dim: #9a9384;
+            --text-muted: #5e584c;
+            --wine: #8b2252;
+            --wine-light: #c4447a;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== GRAIN OVERLAY ===== */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
         }
 
         /* ===== NAV ===== */
         nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 100;
-            padding: 16px 48px;
+            padding: 14px 32px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            background: rgba(10, 10, 15, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            gap: 48px;
+            background: rgba(12, 11, 9, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: 100px;
         }
 
         .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 20px;
-            text-decoration: none;
-            color: var(--text-primary);
-        }
-
-        .nav-brand .logo-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--gradient-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
             font-size: 18px;
-            font-weight: 800;
-            color: #000;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.5px;
         }
-
-        .nav-brand span.separator { color: var(--text-muted); font-weight: 400; margin: 0 2px; }
 
         .nav-links {
             display: flex;
-            align-items: center;
-            gap: 32px;
+            gap: 28px;
             list-style: none;
         }
 
         .nav-links a {
-            color: var(--text-secondary);
+            color: var(--text-dim);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
+            letter-spacing: 0.3px;
             transition: color 0.2s;
         }
 
-        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover { color: var(--gold-light); }
 
-        .btn-launch {
-            padding: 10px 24px;
-            border-radius: 10px;
-            border: 1px solid rgba(153, 69, 255, 0.5);
-            background: rgba(153, 69, 255, 0.1);
-            color: #c4b5fd;
-            font-size: 14px;
+        .btn-nav {
+            padding: 8px 22px;
+            border-radius: 100px;
+            border: 1px solid var(--gold-dark);
+            background: linear-gradient(135deg, rgba(212,168,83,0.15), rgba(212,168,83,0.05));
+            color: var(--gold-light);
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
             text-decoration: none;
         }
 
-        .btn-launch:hover {
-            background: rgba(153, 69, 255, 0.25);
-            border-color: rgba(153, 69, 255, 0.8);
-            box-shadow: 0 0 20px rgba(153, 69, 255, 0.2);
+        .btn-nav:hover {
+            background: linear-gradient(135deg, rgba(212,168,83,0.3), rgba(212,168,83,0.1));
+            box-shadow: 0 0 24px rgba(212,168,83,0.15);
         }
 
         /* ===== HERO ===== */
         .hero {
-            padding: 160px 48px 100px;
-            max-width: 1280px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 48px 80px;
             position: relative;
         }
 
+        /* Radial glow behind hero */
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
+            top: 10%;
             left: 50%;
             transform: translateX(-50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(153,69,255,0.08) 0%, rgba(20,241,149,0.04) 40%, transparent 70%);
+            width: 900px;
+            height: 700px;
+            background: radial-gradient(ellipse, rgba(212,168,83,0.06) 0%, rgba(139,34,82,0.03) 50%, transparent 70%);
             pointer-events: none;
         }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            border-radius: 100px;
-            border: 1px solid rgba(153,69,255,0.3);
-            background: rgba(153,69,255,0.08);
-            font-size: 12px;
-            font-weight: 600;
-            color: #c4b5fd;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 24px;
+        /* Decorative gold line */
+        .hero-line {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            margin-bottom: 32px;
         }
 
-        .hero-badge::before {
+        .hero-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero-eyebrow::before, .hero-eyebrow::after {
             content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--solana-green);
-            box-shadow: 0 0 8px var(--solana-green);
+            width: 40px;
+            height: 1px;
+            background: var(--gold-dark);
         }
 
         .hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.05;
+            max-width: 800px;
+            margin-bottom: 24px;
             letter-spacing: -1px;
         }
 
-        .hero h1 .gradient-text {
-            background: var(--gradient-hero);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-sub {
-            font-size: 15px;
-            color: var(--text-muted);
-            margin-top: 6px;
-            margin-bottom: 20px;
+        .hero h1 em {
             font-style: italic;
+            color: var(--gold);
         }
 
-        .hero p.desc {
-            font-size: 17px;
+        .hero-desc {
+            font-size: 18px;
             line-height: 1.7;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            max-width: 500px;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 36px;
-            margin-bottom: 36px;
-        }
-
-        .hero-stat {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .hero-stat .value {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-        }
-
-        .hero-stat .value.green { color: var(--solana-green); }
-        .hero-stat .value.purple { color: var(--solana-purple); }
-        .hero-stat .value.cyan { color: var(--accent-cyan); }
-
-        .hero-stat .label {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
+            color: var(--text-dim);
+            max-width: 580px;
+            margin-bottom: 48px;
         }
 
         .hero-actions {
             display: flex;
             gap: 16px;
+            margin-bottom: 64px;
         }
 
-        .btn-primary {
-            padding: 14px 32px;
-            border-radius: 12px;
-            border: none;
-            background: var(--gradient-primary);
-            color: #000;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 0 30px rgba(153,69,255,0.4), 0 0 60px rgba(20,241,149,0.2);
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary {
-            padding: 14px 32px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-primary);
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--text-muted);
-            background: rgba(255,255,255,0.03);
-        }
-
-        /* Hero right - Voice Visualizer Card */
-        .hero-visual {
-            position: relative;
-        }
-
-        .call-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .call-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(153,69,255,0.5), rgba(20,241,149,0.5), transparent);
-        }
-
-        .call-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 24px;
-        }
-
-        .call-status {
-            display: flex;
+        .btn-gold {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
-            color: var(--solana-green);
-            font-weight: 600;
-        }
-
-        .call-status::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--solana-green);
-            box-shadow: 0 0 10px var(--solana-green);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .call-timer {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .caller-info {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .caller-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--audius-purple), var(--accent-pink));
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            padding: 16px 36px;
+            border-radius: 100px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #0c0b09;
+            font-size: 15px;
             font-weight: 700;
-            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
         }
 
-        .caller-name {
-            font-weight: 600;
-            font-size: 16px;
+        .btn-gold:hover {
+            box-shadow: 0 4px 40px rgba(212,168,83,0.35);
+            transform: translateY(-2px);
         }
 
-        .caller-type {
-            font-size: 12px;
-            color: var(--text-muted);
-            display: flex;
+        .btn-ghost {
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
-        }
-
-        .caller-type .audius-badge {
-            background: rgba(126, 27, 204, 0.2);
-            color: #bf7af0;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 10px;
+            gap: 8px;
+            padding: 16px 36px;
+            border-radius: 100px;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--text);
+            font-size: 15px;
             font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
         }
 
-        /* Waveform */
-        .waveform {
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            background: rgba(212,168,83,0.05);
+        }
+
+        /* Hero ticker stats */
+        .hero-ticker {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            height: 60px;
-            margin-bottom: 20px;
+            gap: 1px;
+            background: var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
         }
 
-        .waveform .bar {
-            width: 3px;
-            border-radius: 3px;
-            animation: wave 1.2s ease-in-out infinite;
+        .ticker-item {
+            padding: 24px 40px;
+            background: var(--bg-elevated);
+            text-align: center;
         }
 
-        @keyframes wave {
-            0%, 100% { height: 8px; }
-            50% { height: var(--h); }
-        }
-
-        /* Intent cards */
-        .intent-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        .intent-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 10px;
-            padding: 12px;
-        }
-
-        .intent-card .label {
-            font-size: 9px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent-purple);
-            font-weight: 600;
+        .ticker-item .val {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
             margin-bottom: 4px;
         }
 
-        .intent-card .value {
-            font-size: 13px;
-            font-weight: 600;
+        .ticker-item .lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
         }
 
-        /* Transcript */
-        .transcript {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 12px;
-            padding: 16px;
+        /* ===== MARQUEE ===== */
+        .marquee-wrap {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            background: var(--bg-elevated);
+        }
+
+        .marquee {
+            display: flex;
+            gap: 48px;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+            width: max-content;
+        }
+
+        .marquee span {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .marquee span.gold { color: var(--gold-dark); }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== SECTION SHARED ===== */
+        section { padding: 100px 48px; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
             margin-bottom: 16px;
         }
 
-        .transcript-header {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
         }
 
-        .transcript-header::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent-purple);
-            animation: pulse 1.5s infinite;
-        }
+        .section-heading em { font-style: italic; color: var(--gold); }
 
-        .transcript-line {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 8px;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .transcript-line:last-child { margin-bottom: 0; }
-
-        .transcript-line .speaker {
-            font-weight: 700;
-            font-size: 11px;
-            flex-shrink: 0;
-            width: 28px;
-        }
-
-        .transcript-line .speaker.fan { color: var(--accent-pink); }
-        .transcript-line .speaker.ai { color: var(--solana-green); }
-        .transcript-line .text { color: var(--text-secondary); }
-
-        /* Action bar */
-        .action-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: rgba(20, 241, 149, 0.05);
-            border: 1px solid rgba(20, 241, 149, 0.15);
-            border-radius: 12px;
-        }
-
-        .action-bar .action-text {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--solana-green);
-        }
-
-        .action-bar .sol-amount {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 13px;
-            color: var(--solana-green);
-            font-weight: 600;
-        }
-
-        /* Floating badge */
-        .floating-badge {
-            position: absolute;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-
-        .floating-badge.solana-pay {
-            top: -20px;
-            right: -20px;
-        }
-
-        .floating-badge .badge-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .section-desc {
             font-size: 16px;
+            color: var(--text-dim);
+            max-width: 520px;
+            line-height: 1.7;
         }
 
-        .floating-badge .badge-icon.green { background: rgba(20,241,149,0.15); color: var(--solana-green); }
-        .floating-badge .badge-icon.purple { background: rgba(153,69,255,0.15); color: var(--solana-purple); }
-
-        .floating-badge .badge-text .title {
-            font-size: 12px;
-            font-weight: 600;
+        .section-header {
+            margin-bottom: 64px;
         }
 
-        .floating-badge .badge-text .sub {
-            font-size: 10px;
-            color: var(--text-muted);
+        .section-header.center {
+            text-align: center;
         }
 
-        .floating-badge.fan-passport {
-            bottom: 40px;
-            left: -30px;
+        .section-header.center .section-desc {
+            margin: 0 auto;
         }
 
-        /* ===== STATS BAR ===== */
-        .stats-bar {
-            max-width: 1280px;
-            margin: 0 auto 80px;
-            padding: 0 48px;
-        }
-
-        .stats-bar-inner {
+        /* ===== THE PROBLEM — horizontal scroll cards ===== */
+        .problem-cards {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
             background: var(--border);
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid var(--border);
         }
 
-        .stat-item {
-            background: var(--bg-secondary);
-            padding: 36px 32px;
-            text-align: center;
-        }
-
-        .stat-item .stat-value {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 36px;
-            font-weight: 700;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 6px;
-        }
-
-        .stat-item .stat-label {
-            font-size: 14px;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        .stat-item .stat-sub {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* ===== SECTION TITLES ===== */
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 42px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .section-title h2 .gradient-text {
-            background: var(--gradient-hero);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .section-title p {
-            font-size: 16px;
-            color: var(--text-secondary);
-            max-width: 560px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        /* ===== PROBLEM SECTION ===== */
-        .problem-section {
-            max-width: 1280px;
-            margin: 0 auto 100px;
-            padding: 0 48px;
-        }
-
-        .problem-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .problem-card {
+        .p-card {
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
-            transition: all 0.3s;
+            padding: 40px 32px;
             position: relative;
-            overflow: hidden;
         }
 
-        .problem-card::before {
-            content: '';
+        .p-card .p-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            color: rgba(212,168,83,0.08);
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-        }
-
-        .problem-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent-pink), transparent); }
-        .problem-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-orange), transparent); }
-        .problem-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent-blue), transparent); }
-
-        .problem-card:hover {
-            border-color: rgba(255,255,255,0.1);
-            transform: translateY(-2px);
-        }
-
-        .problem-card .icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            font-size: 20px;
-        }
-
-        .problem-card:nth-child(1) .icon { background: rgba(236,72,153,0.12); color: var(--accent-pink); }
-        .problem-card:nth-child(2) .icon { background: rgba(245,158,11,0.12); color: var(--accent-orange); }
-        .problem-card:nth-child(3) .icon { background: rgba(59,130,246,0.12); color: var(--accent-blue); }
-
-        .problem-card h3 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .problem-card p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .problem-card .stat-highlight {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 28px;
-            font-weight: 700;
-            margin-top: 16px;
-        }
-
-        .problem-card:nth-child(1) .stat-highlight { color: var(--accent-pink); }
-        .problem-card:nth-child(2) .stat-highlight { color: var(--accent-orange); }
-        .problem-card:nth-child(3) .stat-highlight { color: var(--accent-blue); }
-
-        /* ===== HOW IT WORKS ===== */
-        .how-section {
-            max-width: 1280px;
-            margin: 0 auto 100px;
-            padding: 0 48px;
-        }
-
-        .how-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            position: relative;
-        }
-
-        .how-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
-            position: relative;
-            transition: all 0.3s;
-        }
-
-        .how-card:hover {
-            border-color: rgba(153,69,255,0.3);
-            transform: translateY(-2px);
-        }
-
-        .how-card .step-num {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 48px;
-            font-weight: 800;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 16px;
+            top: 16px;
+            right: 24px;
             line-height: 1;
         }
 
-        .how-card h3 {
-            font-size: 18px;
+        .p-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
-        .how-card p {
+        .p-card p {
             font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.6;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 20px;
         }
 
-        /* ===== BENTO GRID (Tracks) ===== */
-        .tracks-section {
-            max-width: 1280px;
-            margin: 0 auto 100px;
-            padding: 0 48px;
+        .p-card .p-stat {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gold);
         }
 
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
-
-        .bento-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px;
-            transition: all 0.3s;
+        /* ===== HOW IT WORKS — vertical timeline ===== */
+        .timeline {
             position: relative;
-            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
         }
 
-        .bento-card:hover {
-            border-color: rgba(255,255,255,0.1);
-            transform: translateY(-2px);
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 39px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--gold-dark), var(--border), transparent);
         }
 
-        .bento-card .track-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+        .tl-step {
+            display: grid;
+            grid-template-columns: 80px 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tl-step:last-child { border-bottom: none; }
+
+        .tl-num {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-card);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 18px;
-            font-size: 22px;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
         }
 
-        .bento-card:nth-child(1) .track-icon { background: rgba(153,69,255,0.15); }
-        .bento-card:nth-child(2) .track-icon { background: rgba(59,130,246,0.15); }
-        .bento-card:nth-child(3) .track-icon { background: rgba(20,241,149,0.15); }
-        .bento-card:nth-child(4) .track-icon { background: rgba(236,72,153,0.15); }
-
-        .bento-card .track-label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .bento-card h3 {
-            font-size: 16px;
+        .tl-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .bento-card p {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.5;
+        .tl-content p {
+            font-size: 15px;
+            color: var(--text-dim);
+            line-height: 1.7;
         }
 
-        /* ===== FEATURES ===== */
-        .features-section {
-            max-width: 1280px;
-            margin: 0 auto 100px;
-            padding: 0 48px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .feature-card {
+        .tl-visual {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
-            display: flex;
-            gap: 20px;
-            transition: all 0.3s;
+            border-radius: 16px;
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.8;
         }
 
-        .feature-card:hover {
-            border-color: rgba(255,255,255,0.1);
+        .tl-visual .v-label { color: var(--gold-dark); font-weight: 600; }
+        .tl-visual .v-val { color: var(--text-dim); }
+        .tl-visual .v-accent { color: var(--gold-light); }
+        .tl-visual .v-success { color: #4ade80; }
+
+        /* ===== HERO CARD (floating call UI) ===== */
+        .hero-card-section {
+            padding: 0 48px 100px;
         }
 
-        .feature-card .feat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 22px;
-            background: rgba(255,255,255,0.04);
-        }
-
-        .feature-card h3 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .feature-card p {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* ===== LIVE DEMO SECTION ===== */
-        .demo-section {
-            max-width: 1280px;
-            margin: 0 auto 100px;
-            padding: 0 48px;
-        }
-
-        .demo-container {
+        .call-showcase {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.2fr 1fr;
             gap: 40px;
             align-items: center;
         }
 
-        .demo-phone {
+        .showcase-card {
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 20px;
-            max-width: 340px;
-            margin: 0 auto;
+            border: 1px solid var(--border-strong);
+            border-radius: 24px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .phone-notch {
-            width: 120px;
-            height: 5px;
-            background: var(--border);
-            border-radius: 10px;
-            margin: 0 auto 20px;
+        .showcase-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
 
-        .phone-caller {
-            text-align: center;
+        .sc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             margin-bottom: 24px;
         }
 
-        .phone-avatar {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--audius-purple), var(--accent-pink));
-            margin: 0 auto 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-        }
-
-        .phone-caller h3 {
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        .phone-caller .phone-sub {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .phone-prompt {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 16px;
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            text-align: center;
-        }
-
-        .phone-action {
-            background: var(--gradient-primary);
-            border-radius: 14px;
-            padding: 14px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 14px;
-            color: #000;
-            cursor: pointer;
-        }
-
-        .demo-terminal {
-            background: #0d0d14;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .terminal-header {
+        .sc-live {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 14px 18px;
-            background: rgba(255,255,255,0.03);
-            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        .terminal-dot {
-            width: 10px;
-            height: 10px;
+        .sc-live::before {
+            content: '';
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+            animation: pulse 2s infinite;
         }
 
-        .terminal-dot.red { background: #ff5f57; }
-        .terminal-dot.yellow { background: #febc2e; }
-        .terminal-dot.green { background: #28c840; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
 
-        .terminal-title {
+        .sc-timer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .sc-caller {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .sc-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--wine));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid var(--border-strong);
+        }
+
+        .sc-name { font-weight: 600; font-size: 17px; }
+
+        .sc-sub {
             font-size: 12px;
             color: var(--text-muted);
-            margin-left: 8px;
-            font-family: 'Space Grotesk', monospace;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
         }
 
-        .terminal-body {
-            padding: 20px;
-            font-family: 'Space Grotesk', monospace;
-            font-size: 13px;
-            line-height: 1.8;
+        .sc-badge {
+            background: rgba(212,168,83,0.15);
+            color: var(--gold);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
-        .terminal-body .line { margin-bottom: 4px; }
-        .terminal-body .comment { color: var(--text-muted); }
-        .terminal-body .keyword { color: var(--accent-purple); }
-        .terminal-body .string { color: var(--solana-green); }
-        .terminal-body .func { color: var(--accent-cyan); }
-        .terminal-body .number { color: var(--accent-orange); }
-        .terminal-body .highlight { color: var(--accent-pink); }
-
-        /* ===== COMPARISON TABLE ===== */
-        .compare-section {
-            max-width: 1280px;
-            margin: 0 auto 100px;
-            padding: 0 48px;
+        /* Waveform */
+        .sc-waveform {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5px;
+            height: 56px;
+            margin-bottom: 24px;
+            padding: 0 8px;
         }
 
-        .compare-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            background: var(--bg-card);
-            border-radius: 18px;
+        .sc-waveform .bar {
+            width: 2.5px;
+            border-radius: 2px;
+            animation: swave 1.4s ease-in-out infinite;
+        }
+
+        @keyframes swave {
+            0%, 100% { height: 6px; }
+            50% { height: var(--h); }
+        }
+
+        /* Metadata row */
+        .sc-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .sc-meta-item {
+            background: rgba(212,168,83,0.04);
             border: 1px solid var(--border);
-            overflow: hidden;
+            border-radius: 12px;
+            padding: 14px;
         }
 
-        .compare-table th, .compare-table td {
-            padding: 18px 24px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
+        .sc-meta-item .m-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-bottom: 4px;
+        }
+
+        .sc-meta-item .m-val {
             font-size: 14px;
+            font-weight: 600;
         }
 
-        .compare-table th {
-            background: rgba(255,255,255,0.03);
-            font-weight: 600;
+        /* Transcript */
+        .sc-transcript {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sc-t-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .sc-t-line {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
             font-size: 13px;
-            color: var(--text-secondary);
+            line-height: 1.6;
         }
 
-        .compare-table th:nth-child(2) {
-            background: rgba(153,69,255,0.08);
-            color: var(--accent-purple);
+        .sc-t-line .who {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            flex-shrink: 0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            height: fit-content;
+            margin-top: 2px;
         }
 
-        .compare-table td:nth-child(2) {
-            background: rgba(153,69,255,0.03);
-            color: var(--solana-green);
+        .sc-t-line .who.fan { background: rgba(139,34,82,0.2); color: var(--wine-light); }
+        .sc-t-line .who.ai { background: rgba(212,168,83,0.12); color: var(--gold); }
+        .sc-t-line .msg { color: var(--text-dim); }
+
+        /* Confirmation bar */
+        .sc-confirm {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: rgba(212,168,83,0.06);
+            border: 1px solid rgba(212,168,83,0.2);
+            border-radius: 12px;
+        }
+
+        .sc-confirm .c-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .sc-confirm .c-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .sc-confirm .c-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold-light);
+        }
+
+        /* Showcase right text */
+        .showcase-text {
+            padding-left: 20px;
+        }
+
+        .showcase-text .section-label { margin-bottom: 20px; }
+        .showcase-text .section-heading { font-size: 38px; margin-bottom: 20px; }
+
+        .showcase-text .section-desc { margin-bottom: 32px; }
+
+        .showcase-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sf-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .sf-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .sf-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .sf-item p {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        /* ===== BENTO TRACKS ===== */
+        .bento {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 16px;
+        }
+
+        .bento-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .bento-item:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .bento-item.wide {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .b-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .b-icon.music { background: rgba(139,34,82,0.12); }
+        .b-icon.social { background: rgba(212,168,83,0.1); }
+        .b-icon.dao { background: rgba(74,222,128,0.08); }
+        .b-icon.nft { background: rgba(212,168,83,0.08); }
+
+        .bento-item .b-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-bottom: 8px;
+        }
+
+        .bento-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .bento-item p {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .bento-item .b-visual {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1.9;
+            color: var(--text-dim);
+        }
+
+        .bento-item .b-visual .bv-gold { color: var(--gold); }
+        .bento-item .b-visual .bv-wine { color: var(--wine-light); }
+        .bento-item .b-visual .bv-green { color: #4ade80; }
+        .bento-item .b-visual .bv-dim { color: var(--text-muted); }
+
+        /* ===== COMPARISON ===== */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(5, 1fr);
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-card);
+        }
+
+        .cg-cell {
+            padding: 20px 18px;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .cg-cell:nth-child(6n) { border-right: none; }
+
+        .cg-cell.header {
+            background: rgba(212,168,83,0.03);
+            font-weight: 600;
+            color: var(--text);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .cg-cell.cashmere {
+            background: rgba(212,168,83,0.04);
+            color: var(--gold);
             font-weight: 600;
         }
 
-        .compare-table td {
-            color: var(--text-secondary);
+        .cg-cell.cashmere.header {
+            background: rgba(212,168,83,0.08);
+            color: var(--gold-light);
         }
 
-        .compare-table tr:last-child td { border-bottom: none; }
-
-        .compare-table td:first-child {
+        .cg-cell.row-label {
             font-weight: 600;
-            color: var(--text-primary);
+            color: var(--text);
+        }
+
+        .compare-grid .cg-cell:nth-last-child(-n+6) { border-bottom: none; }
+
+        /* ===== FEATURES 2x2 ===== */
+        .feat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .feat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            transition: all 0.3s;
+        }
+
+        .feat-card:hover { border-color: var(--border-strong); }
+
+        .feat-card .fc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            background: rgba(212,168,83,0.04);
+        }
+
+        .feat-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feat-card p {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.7;
         }
 
         /* ===== CTA ===== */
         .cta-section {
-            max-width: 1280px;
-            margin: 0 auto 80px;
-            padding: 0 48px;
+            text-align: center;
         }
 
         .cta-box {
+            max-width: 1200px;
+            margin: 0 auto;
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 64px;
-            text-align: center;
+            border: 1px solid var(--border-strong);
+            border-radius: 32px;
+            padding: 80px 64px;
             position: relative;
             overflow: hidden;
         }
@@ -1063,116 +948,118 @@
         .cta-box::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--gradient-primary);
+            top: -1px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
 
         .cta-box::after {
             content: '';
             position: absolute;
-            top: 0;
+            top: -200px;
             left: 50%;
             transform: translateX(-50%);
             width: 600px;
             height: 400px;
-            background: radial-gradient(circle, rgba(153,69,255,0.06) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(212,168,83,0.06), transparent 70%);
             pointer-events: none;
         }
 
-        .cta-box h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: 12px;
+        .cta-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 16px;
             position: relative;
             z-index: 1;
         }
 
-        .cta-box p {
-            font-size: 16px;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
+        .cta-heading em { font-style: italic; color: var(--gold); }
+
+        .cta-sub {
+            font-size: 17px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
             position: relative;
             z-index: 1;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
         }
 
-        .cta-box .cta-actions {
+        .cta-actions {
             display: flex;
             gap: 16px;
             justify-content: center;
             position: relative;
             z-index: 1;
+            margin-bottom: 40px;
         }
 
-        .cta-badges {
+        .cta-partners {
             display: flex;
-            gap: 24px;
+            gap: 32px;
             justify-content: center;
-            margin-top: 36px;
             position: relative;
             z-index: 1;
         }
 
-        .cta-badge {
+        .cta-partner {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-muted);
+            font-weight: 500;
         }
 
-        .cta-badge .dot {
-            width: 8px;
-            height: 8px;
+        .cta-partner .cp-dot {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
+            background: var(--gold-dark);
         }
-
-        .cta-badge .dot.sol { background: var(--solana-green); }
-        .cta-badge .dot.aud { background: var(--audius-purple); }
-        .cta-badge .dot.voom { background: var(--accent-blue); }
 
         /* ===== FOOTER ===== */
         footer {
-            border-top: 1px solid var(--border);
             padding: 36px 48px;
-            max-width: 1280px;
+            max-width: 1200px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            border-top: 1px solid var(--border);
         }
 
-        footer .footer-left {
-            font-size: 13px;
+        footer .f-left {
+            font-size: 12px;
             color: var(--text-muted);
         }
 
-        footer .footer-right {
+        footer .f-right {
             display: flex;
             gap: 24px;
         }
 
-        footer .footer-right a {
-            font-size: 13px;
+        footer .f-right a {
+            font-size: 12px;
             color: var(--text-muted);
             text-decoration: none;
             transition: color 0.2s;
         }
 
-        footer .footer-right a:hover { color: var(--text-primary); }
+        footer .f-right a:hover { color: var(--gold); }
 
-        /* Sparkle */
-        .sparkle {
-            display: inline-block;
-            animation: sparkle-rotate 3s linear infinite;
-        }
-
-        @keyframes sparkle-rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        /* ===== DIVIDER ===== */
+        .gold-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold-dark);
+            margin: 0 auto;
         }
     </style>
 </head>
@@ -1180,265 +1067,292 @@
 
 <!-- NAV -->
 <nav>
-    <a href="#" class="nav-brand">
-        <div class="logo-icon">C</div>
-        Cashmere <span class="separator">//</span> VoomCall
-    </a>
+    <a href="#" class="nav-brand">Cashmere</a>
     <ul class="nav-links">
-        <li><a href="#features">The Engine</a></li>
+        <li><a href="#engine">The Engine</a></li>
         <li><a href="#tracks">Tracks</a></li>
-        <li><a href="#demo">Live Demo</a></li>
-        <li><a href="#compare">Docs</a></li>
+        <li><a href="#compare">Compare</a></li>
     </ul>
-    <a href="#cta" class="btn-launch">Launch Hotline</a>
+    <a href="#cta" class="btn-nav">Launch Hotline</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-    <div class="hero-left">
-        <div class="hero-badge">The First Voice Layer of Audius</div>
-        <h1>
-            Stop Losing Fans<br>
-            to the<br>
-            <span class="gradient-text">Interface Tax.</span>
-        </h1>
-        <p class="hero-sub">A 24/7 autonomous manager that earns while the artist is in studio.</p>
-        <p class="desc">
-            Zero-UI voice hotline powered by agentic AI. Fans call, tip, and unlock exclusive content
-            with just their voice. Instant Solana Pay settlement. 85% direct to creator wallet.
-        </p>
-        <div class="hero-stats">
-            <div class="hero-stat">
-                <span class="value green">85%</span>
-                <span class="label">To Creator</span>
-            </div>
-            <div class="hero-stat">
-                <span class="value purple">150ms</span>
-                <span class="label">Settlement</span>
-            </div>
-            <div class="hero-stat">
-                <span class="value cyan">ZERO</span>
-                <span class="label">UI Friction</span>
-            </div>
+    <div class="hero-line"></div>
+    <div class="hero-eyebrow">The First Voice Layer of Audius</div>
+    <h1>The Creator Economy<br>is Dead. <em>We're the<br>Resurrection.</em></h1>
+    <p class="hero-desc">
+        Zero-UI voice hotline powered by agentic AI. Fans call, tip, and unlock
+        exclusive content with their voice alone. Instant Solana settlement.
+        85% direct to the artist's wallet.
+    </p>
+    <div class="hero-actions">
+        <a href="#" class="btn-gold">Launch Your Hotline</a>
+        <a href="#engine" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-ticker">
+        <div class="ticker-item">
+            <div class="val">85%</div>
+            <div class="lbl">To Creator</div>
         </div>
-        <div class="hero-actions">
-            <a href="#" class="btn-primary">Launch Hotline</a>
-            <a href="#demo" class="btn-secondary">Watch Demo</a>
+        <div class="ticker-item">
+            <div class="val">150ms</div>
+            <div class="lbl">Settlement</div>
+        </div>
+        <div class="ticker-item">
+            <div class="val">7.5M+</div>
+            <div class="lbl">Audius Reach</div>
+        </div>
+        <div class="ticker-item">
+            <div class="val">Zero</div>
+            <div class="lbl">UI Friction</div>
         </div>
     </div>
+</section>
 
-    <div class="hero-visual">
-        <div class="call-card">
-            <div class="call-card-header">
-                <div class="call-status">Active Call</div>
-                <div class="call-timer">02:34</div>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+    <div class="marquee" id="marquee"></div>
+</div>
+
+<!-- CALL SHOWCASE -->
+<section class="hero-card-section">
+    <div class="call-showcase">
+        <div class="showcase-card">
+            <div class="sc-header">
+                <div class="sc-live">Active Call</div>
+                <div class="sc-timer">02:34</div>
             </div>
-
-            <div class="caller-info">
-                <div class="caller-avatar">🎵</div>
+            <div class="sc-caller">
+                <div class="sc-avatar">&#9835;</div>
                 <div>
-                    <div class="caller-name">DJ Solana</div>
-                    <div class="caller-type">
+                    <div class="sc-name">DJ Solana</div>
+                    <div class="sc-sub">
                         Super Fan
-                        <span class="audius-badge">AUDIUS</span>
+                        <span class="sc-badge">AUDIUS VIP</span>
                     </div>
                 </div>
             </div>
-
-            <div class="waveform" id="waveform"></div>
-
-            <div class="intent-row">
-                <div class="intent-card">
-                    <div class="label">VOICE INTENT</div>
-                    <div class="value">Tip + Unlock</div>
+            <div class="sc-waveform" id="waveform"></div>
+            <div class="sc-meta">
+                <div class="sc-meta-item">
+                    <div class="m-label">Voice Intent</div>
+                    <div class="m-val">Tip + Unlock</div>
                 </div>
-                <div class="intent-card">
-                    <div class="label">FAN PASSPORT</div>
-                    <div class="value">VIP · 47 calls</div>
+                <div class="sc-meta-item">
+                    <div class="m-label">Fan Passport</div>
+                    <div class="m-val">VIP Tier 3</div>
                 </div>
-            </div>
-
-            <div class="transcript">
-                <div class="transcript-header">Live Transcript</div>
-                <div class="transcript-line">
-                    <span class="speaker fan">FAN</span>
-                    <span class="text">"Yo I wanna unlock that unreleased set for 0.5 SOL"</span>
-                </div>
-                <div class="transcript-line">
-                    <span class="speaker ai">AI</span>
-                    <span class="text">"Unlocking now! Sending to your wallet... confirmed in 148ms ✨"</span>
+                <div class="sc-meta-item">
+                    <div class="m-label">Interactions</div>
+                    <div class="m-val">47 Calls</div>
                 </div>
             </div>
-
-            <div class="action-bar">
-                <div class="action-text">
-                    <span>✓</span> Solana Pay Confirmed
+            <div class="sc-transcript">
+                <div class="sc-t-label">Live Transcript</div>
+                <div class="sc-t-line">
+                    <span class="who fan">FAN</span>
+                    <span class="msg">"Yo, I wanna unlock that unreleased summer set for 0.5 SOL"</span>
                 </div>
-                <div class="sol-amount">0.5 SOL</div>
+                <div class="sc-t-line">
+                    <span class="who ai">AI</span>
+                    <span class="msg">"Unlocking now! Payment confirmed in 148ms. Check your wallet."</span>
+                </div>
             </div>
-        </div>
-
-        <div class="floating-badge solana-pay">
-            <div class="badge-icon green">◎</div>
-            <div class="badge-text">
-                <div class="title">Solana Pay</div>
-                <div class="sub">Instant Settlement</div>
+            <div class="sc-confirm">
+                <div class="c-text">
+                    <div class="c-check">&#10003;</div>
+                    Solana Pay Confirmed
+                </div>
+                <div class="c-amount">0.5 SOL</div>
             </div>
         </div>
 
-        <div class="floating-badge fan-passport">
-            <div class="badge-icon purple">🎫</div>
-            <div class="badge-text">
-                <div class="title">Fan Passport</div>
-                <div class="sub">Persistent Memory</div>
+        <div class="showcase-text">
+            <div class="section-label">Cashmere Engine</div>
+            <h2 class="section-heading">Voice In.<br><em>Money Out.</em></h2>
+            <p class="section-desc">
+                No app downloads. No card entry. No sign-ups.
+                A single phone call becomes an instant on-chain transaction.
+            </p>
+            <div class="showcase-features">
+                <div class="sf-item">
+                    <div class="sf-icon">&#9672;</div>
+                    <div>
+                        <h4>Solana Pay</h4>
+                        <p>150ms finality. Instant settlement to creator wallet.</p>
+                    </div>
+                </div>
+                <div class="sf-item">
+                    <div class="sf-icon">&#9830;</div>
+                    <div>
+                        <h4>Fan Passport</h4>
+                        <p>Persistent memory. Every interaction builds the relationship.</p>
+                    </div>
+                </div>
+                <div class="sf-item">
+                    <div class="sf-icon">&#9733;</div>
+                    <div>
+                        <h4>VoomCall Agentic Stack</h4>
+                        <p>Multi-agent swarm orchestration within a single call.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-    <div class="stats-bar-inner">
-        <div class="stat-item">
-            <div class="stat-value">7.5M+</div>
-            <div class="stat-label">Audius Reach</div>
-            <div class="stat-sub">Monthly Users</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value">150ms</div>
-            <div class="stat-label">Settlement</div>
-            <div class="stat-sub">On Solana</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value">85%</div>
-            <div class="stat-label">Creator Take</div>
-            <div class="stat-sub">Direct to Wallet</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value">Zero</div>
-            <div class="stat-label">UI Required</div>
-            <div class="stat-sub">Voice-First</div>
-        </div>
-    </div>
-</div>
-
 <!-- PROBLEM -->
-<section class="problem-section">
-    <div class="section-title">
-        <h2>The Creator Economy is <span class="gradient-text">Broken</span></h2>
-        <p>Legacy platforms extract value, add friction, and delay payouts. Fans lose impulse. Creators lose revenue.</p>
-    </div>
-    <div class="problem-grid">
-        <div class="problem-card">
-            <div class="icon">💔</div>
-            <h3>The Leak</h3>
-            <p>Mid-tier artists ignore 50k+ DMs/month. Every missed message is a missed revenue opportunity that dies in a notification graveyard.</p>
-            <div class="stat-highlight">50K+ DMs Ignored</div>
+<section>
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">The Graveyard</div>
+            <h2 class="section-heading">What Killed <em>Creator Monetization</em></h2>
+            <p class="section-desc">
+                Legacy platforms extract value, add friction, and delay payouts.
+                Fan impulse dies. Creator revenue bleeds.
+            </p>
         </div>
-        <div class="problem-card">
-            <div class="icon">⏱</div>
-            <h3>The Friction</h3>
-            <p>25% of fans drop out for every 1 second of checkout latency. App downloads, sign-ups, card entry — each step kills the impulse to pay.</p>
-            <div class="stat-highlight">25% Drop/Second</div>
-        </div>
-        <div class="problem-card">
-            <div class="icon">🏦</div>
-            <h3>The Tax</h3>
-            <p>Legacy Web2 platforms take 30% cuts and impose 60-day payment delays. Creators subsidize middlemen instead of their art.</p>
-            <div class="stat-highlight">30% + 60 Days</div>
+        <div class="problem-cards">
+            <div class="p-card">
+                <div class="p-num">01</div>
+                <h3>The Leak</h3>
+                <p>Mid-tier artists ignore 50K+ DMs per month. Every missed message is revenue that dies in a notification graveyard.</p>
+                <div class="p-stat">50K+ DMs Ignored</div>
+            </div>
+            <div class="p-card">
+                <div class="p-num">02</div>
+                <h3>The Friction</h3>
+                <p>25% of fans drop out for every 1 second of checkout latency. App downloads, sign-ups, card entry kill the impulse.</p>
+                <div class="p-stat">25% Drop / Second</div>
+            </div>
+            <div class="p-card">
+                <div class="p-num">03</div>
+                <h3>The Tax</h3>
+                <p>Legacy Web2 platforms take 30% cuts and impose 60-day payment delays. Creators subsidize middlemen.</p>
+                <div class="p-stat">30% + 60 Days</div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="how-section" id="features">
-    <div class="section-title">
-        <h2>How <span class="gradient-text">Cashmere</span> Works</h2>
-        <p>Three seconds. One voice command. Instant on-chain settlement.</p>
-    </div>
-    <div class="how-grid">
-        <div class="how-card">
-            <div class="step-num">01</div>
-            <h3>Fan Calls the Hotline</h3>
-            <p>Dedicated VoomCall number for each artist. No app download, no login, no friction. Just dial and speak.</p>
+<section id="engine">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">How It Works</div>
+            <h2 class="section-heading">Three Seconds. <em>One Voice.</em></h2>
+            <p class="section-desc">From phone call to on-chain settlement in under 3 seconds. No UI required.</p>
         </div>
-        <div class="how-card">
-            <div class="step-num">02</div>
-            <h3>AI Understands Intent</h3>
-            <p>Agentic voice AI detects intent in real-time — tip, unlock content, request shoutout, buy merch. Fan Passport remembers everything.</p>
-        </div>
-        <div class="how-card">
-            <div class="step-num">03</div>
-            <h3>Instant On-Chain Action</h3>
-            <p>Solana Pay settles in 150ms. 85% goes directly to creator wallet. NFTs unlock. DAO votes execute. All by voice.</p>
+        <div class="timeline">
+            <div class="tl-step">
+                <div class="tl-num">01</div>
+                <div class="tl-content">
+                    <h3>Fan Calls the Hotline</h3>
+                    <p>Dedicated VoomCall number for each artist. No app, no login, no friction. Just dial and speak.</p>
+                </div>
+                <div class="tl-visual">
+                    <div><span class="v-label">INCOMING:</span> <span class="v-val">+1 (555) 0ARTIST</span></div>
+                    <div><span class="v-label">AGENT:</span> <span class="v-accent">Cashmere Voice AI</span></div>
+                    <div><span class="v-label">LATENCY:</span> <span class="v-val">&lt; 2s pickup</span></div>
+                </div>
+            </div>
+            <div class="tl-step">
+                <div class="tl-num">02</div>
+                <div class="tl-content">
+                    <h3>AI Understands Intent</h3>
+                    <p>Agentic voice AI detects intent in real-time. Tip, unlock, shoutout, merch. Fan Passport remembers everything.</p>
+                </div>
+                <div class="tl-visual">
+                    <div><span class="v-label">INTENT:</span> <span class="v-accent">unlock_content</span></div>
+                    <div><span class="v-label">SENTIMENT:</span> <span class="v-val">positive (0.94)</span></div>
+                    <div><span class="v-label">PASSPORT:</span> <span class="v-accent">VIP_tier_3 / 47 calls</span></div>
+                </div>
+            </div>
+            <div class="tl-step">
+                <div class="tl-num">03</div>
+                <div class="tl-content">
+                    <h3>Instant On-Chain Action</h3>
+                    <p>Solana Pay settles in 150ms. 85% to creator. NFTs unlock. DAO votes execute. All by voice.</p>
+                </div>
+                <div class="tl-visual">
+                    <div><span class="v-label">SOLANA_PAY:</span> <span class="v-accent">0.5 SOL</span></div>
+                    <div><span class="v-label">SPLIT:</span> <span class="v-val">85% artist | 12% cashmere | 3% DAO</span></div>
+                    <div><span class="v-label">FINALITY:</span> <span class="v-success">148ms confirmed</span></div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- TRACKS BENTO -->
-<section class="tracks-section" id="tracks">
-    <div class="section-title">
-        <h2>Built for <span class="gradient-text">Every Track</span></h2>
-        <p>Cashmere spans the Solana ecosystem — music, social, governance, and collectibles.</p>
-    </div>
-    <div class="bento-grid">
-        <div class="bento-card">
-            <div class="track-icon">🎵</div>
-            <div class="track-label">Music · Audius</div>
-            <h3>Reviving Artist Autonomy</h3>
-            <p>First voice layer for Audius. Hotline integrates directly with artist catalogs, enabling voice-driven tips and content unlocks.</p>
+<section id="tracks">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">Hackathon Tracks</div>
+            <h2 class="section-heading">Built for <em>Every Track</em></h2>
+            <p class="section-desc">Cashmere spans the Solana ecosystem — music, social, governance, and collectibles.</p>
         </div>
-        <div class="bento-card">
-            <div class="track-icon">🔗</div>
-            <div class="track-label">On-Chain Social · Tapestry</div>
-            <h3>Fan Passport Identity</h3>
-            <p>Persistent on-chain relationships via Tapestry. Every interaction builds a lifelong fan profile with voice-first social intimacy.</p>
-        </div>
-        <div class="bento-card">
-            <div class="track-icon">🏛</div>
-            <div class="track-label">DAOs · Realms</div>
-            <h3>Voice-Activated Governance</h3>
-            <p>Creator DAOs where fans vote by voice. Revenue splits, content drops, and community decisions — all through the hotline.</p>
-        </div>
-        <div class="bento-card">
-            <div class="track-icon">💎</div>
-            <div class="track-label">NFTs · DRiP</div>
-            <h3>Unlockable Audio Artifacts</h3>
-            <p>Voice-gated NFT drops. Exclusive stems, unreleased tracks, and signed audio — unlocked by calling in.</p>
+        <div class="bento">
+            <div class="bento-item">
+                <div class="b-icon music">&#9835;</div>
+                <div class="b-tag">Music &middot; Audius</div>
+                <h3>Reviving Artist Autonomy</h3>
+                <p>First voice layer for Audius. Hotline integrates directly with artist catalogs, enabling voice-driven tips and content unlocks for 7.5M+ users.</p>
+            </div>
+            <div class="bento-item">
+                <div class="b-icon social">&#9830;</div>
+                <div class="b-tag">On-Chain Social &middot; Tapestry</div>
+                <h3>Fan Passport Identity</h3>
+                <p>Persistent on-chain relationships via Tapestry. Every interaction builds a lifelong fan profile with voice-first social intimacy.</p>
+            </div>
+            <div class="bento-item wide">
+                <div>
+                    <div class="b-icon dao">&#9878;</div>
+                    <div class="b-tag">DAOs &middot; Realms &nbsp;&nbsp;|&nbsp;&nbsp; NFTs &middot; DRiP</div>
+                    <h3>Governance & Collectibles by Voice</h3>
+                    <p>Creator DAOs where fans vote by voice. Revenue splits, content drops, and community decisions through the hotline. Voice-gated NFT drops with exclusive stems and unreleased tracks.</p>
+                </div>
+                <div class="b-visual">
+                    <div><span class="bv-dim">// DAO governance via voice</span></div>
+                    <div><span class="bv-gold">REALM:</span> artist_collective_dao</div>
+                    <div><span class="bv-gold">PROPOSAL:</span> "release_collab_ep"</div>
+                    <div><span class="bv-gold">VOTE:</span> <span class="bv-green">FAN_VOICE_YES (148)</span></div>
+                    <div>&nbsp;</div>
+                    <div><span class="bv-dim">// NFT unlock via hotline</span></div>
+                    <div><span class="bv-wine">DRIP_CHANNEL:</span> exclusive_stems</div>
+                    <div><span class="bv-wine">UNLOCK:</span> <span class="bv-green">voice_authenticated</span></div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features-section">
-    <div class="section-title">
-        <h2>Unique <span class="gradient-text">Capabilities</span></h2>
-    </div>
-    <div class="features-grid">
-        <div class="feature-card">
-            <div class="feat-icon">🌀</div>
-            <div>
-                <h3>Mid-Call Swarm Orchestration</h3>
+<!-- UNIQUE FEATURES -->
+<section>
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-heading">What Makes Cashmere <em>Different</em></h2>
+        </div>
+        <div class="feat-grid">
+            <div class="feat-card">
+                <div class="fc-icon">&#8734;</div>
+                <h3>Mid-Call Swarm</h3>
                 <p>Multiple AI agents coordinate in real-time during a single call — one handles conversation, another processes payment, another updates the fan passport.</p>
             </div>
-        </div>
-        <div class="feature-card">
-            <div class="feat-icon">👻</div>
-            <div>
+            <div class="feat-card">
+                <div class="fc-icon">&#9676;</div>
                 <h3>Invisible Interface</h3>
                 <p>No screens, no apps, no downloads. The entire UX is a phone call. Voice is the original zero-friction interface — we brought it back.</p>
             </div>
-        </div>
-        <div class="feature-card">
-            <div class="feat-icon">🎛</div>
-            <div>
+            <div class="feat-card">
+                <div class="fc-icon">&#9836;</div>
                 <h3>Dynamic EQ</h3>
-                <p>Audio processing adapts in real-time to network conditions and caller environment. Studio-quality voice even on cellular.</p>
+                <p>Audio processing adapts in real-time to network conditions and caller environment. Studio-quality voice even on cellular connections.</p>
             </div>
-        </div>
-        <div class="feature-card">
-            <div class="feat-icon">🧠</div>
-            <div>
+            <div class="feat-card">
+                <div class="fc-icon">&#9827;</div>
                 <h3>Relationship Memory</h3>
                 <p>Fan Passport persists across every interaction. The AI remembers purchase history, preferences, and conversation context — forever.</p>
             </div>
@@ -1446,154 +1360,121 @@
     </div>
 </section>
 
-<!-- LIVE DEMO -->
-<section class="demo-section" id="demo">
-    <div class="section-title">
-        <h2>See It <span class="gradient-text">In Action</span></h2>
-        <p>Fan calls → speaks intent → Solana Pay confirms → creator earns. All in under 3 seconds.</p>
-    </div>
-    <div class="demo-container">
-        <div class="demo-phone">
-            <div class="phone-notch"></div>
-            <div class="phone-caller">
-                <div class="phone-avatar">🎧</div>
-                <h3>DJ Solana Call</h3>
-                <p class="phone-sub">Cashmere Hotline</p>
-            </div>
-            <div class="phone-prompt">
-                "Hey! Want to unlock my unreleased set for 0.5 SOL?"
-            </div>
-            <div class="phone-action">Sure! Unlock Now ✨</div>
-        </div>
-
-        <div class="demo-terminal">
-            <div class="terminal-header">
-                <div class="terminal-dot red"></div>
-                <div class="terminal-dot yellow"></div>
-                <div class="terminal-dot green"></div>
-                <span class="terminal-title">cashmere_engine.sol</span>
-            </div>
-            <div class="terminal-body">
-                <div class="line"><span class="comment">// Incoming VoomCall → Agentic Processing</span></div>
-                <div class="line"><span class="keyword">VOICE_INTENT:</span> <span class="string">"unlock_content"</span></div>
-                <div class="line"><span class="keyword">FAN_PASSPORT:</span> <span class="string">VIP_tier_3 · 47_interactions</span></div>
-                <div class="line"><span class="keyword">CONTENT:</span> <span class="string">"unreleased_summer_set.flac"</span></div>
-                <div class="line">&nbsp;</div>
-                <div class="line"><span class="comment">// Solana Pay Settlement</span></div>
-                <div class="line"><span class="func">SOLANA_PAY:</span> <span class="number">&lt;SOLANA_27 143_722 735 21nS&gt;</span></div>
-                <div class="line"><span class="func">AMOUNT:</span> <span class="number">0.5 SOL</span></div>
-                <div class="line"><span class="func">SPLIT:</span> <span class="number">85% artist</span> · <span class="number">12% cashmere</span> · <span class="number">3% DAO</span></div>
-                <div class="line">&nbsp;</div>
-                <div class="line"><span class="highlight">FINALITY:</span> <span class="string">148ms ✓</span></div>
-                <div class="line"><span class="highlight">STATUS:</span> <span class="string">Content unlocked → Fan wallet</span></div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- COMPARISON -->
-<section class="compare-section" id="compare">
-    <div class="section-title">
-        <h2>Beyond <span class="gradient-text">Middleware</span></h2>
-        <p>Cashmere isn't another tool — it's a new paradigm for creator monetization.</p>
+<section id="compare">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">Beyond Middleware</div>
+            <h2 class="section-heading">A New <em>Paradigm</em></h2>
+        </div>
+        <div class="compare-grid">
+            <div class="cg-cell header">Feature</div>
+            <div class="cg-cell header cashmere">Cashmere (2026)</div>
+            <div class="cg-cell header">Vapi / Bland</div>
+            <div class="cg-cell header">Spotify / Apple</div>
+            <div class="cg-cell header">Bandcamp</div>
+            <div class="cg-cell header">Patreon</div>
+
+            <div class="cg-cell row-label">User Interface</div>
+            <div class="cg-cell cashmere">Zero-UI (Voice)</div>
+            <div class="cg-cell">Developer API</div>
+            <div class="cg-cell">App-Heavy</div>
+            <div class="cg-cell">Web Store</div>
+            <div class="cg-cell">Web/Mobile</div>
+
+            <div class="cg-cell row-label">Settlement</div>
+            <div class="cg-cell cashmere">150ms (Solana)</div>
+            <div class="cg-cell">N/A (Web2)</div>
+            <div class="cg-cell">60-90 Days</div>
+            <div class="cg-cell">24-48 Hours</div>
+            <div class="cg-cell">30 Days</div>
+
+            <div class="cg-cell row-label">Memory</div>
+            <div class="cg-cell cashmere">Persistent Passport</div>
+            <div class="cg-cell">Session-Only</div>
+            <div class="cg-cell">Data-Siloed</div>
+            <div class="cg-cell">Email-Based</div>
+            <div class="cg-cell">Profile-Based</div>
+
+            <div class="cg-cell row-label">Orchestration</div>
+            <div class="cg-cell cashmere">Mid-Call Swarm</div>
+            <div class="cg-cell">Linear Logic</div>
+            <div class="cg-cell">None</div>
+            <div class="cg-cell">None</div>
+            <div class="cg-cell">None</div>
+
+            <div class="cg-cell row-label">Creator Cut</div>
+            <div class="cg-cell cashmere">85% (Instant)</div>
+            <div class="cg-cell">N/A</div>
+            <div class="cg-cell">~15%</div>
+            <div class="cg-cell">82-85%</div>
+            <div class="cg-cell">70-92%</div>
+        </div>
     </div>
-    <table class="compare-table">
-        <thead>
-            <tr>
-                <th>Feature</th>
-                <th>Cashmere (2026)</th>
-                <th>Vapi / Bland</th>
-                <th>Spotify / Apple</th>
-                <th>Bandcamp</th>
-                <th>Patreon</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>User Interface</td>
-                <td>Zero-UI (Voice)</td>
-                <td>Developer API</td>
-                <td>App-Heavy</td>
-                <td>Web Store</td>
-                <td>Web/Mobile App</td>
-            </tr>
-            <tr>
-                <td>Settlement</td>
-                <td>150ms (Solana)</td>
-                <td>N/A (Web2)</td>
-                <td>60–90 Days</td>
-                <td>24–48 Hours</td>
-                <td>30 Days</td>
-            </tr>
-            <tr>
-                <td>Memory</td>
-                <td>Persistent Passport</td>
-                <td>Session-Only</td>
-                <td>Data-Siloed</td>
-                <td>Email-Based</td>
-                <td>Profile-Based</td>
-            </tr>
-            <tr>
-                <td>Orchestration</td>
-                <td>Mid-Call Swarm</td>
-                <td>Linear Logic</td>
-                <td>None</td>
-                <td>None</td>
-                <td>None</td>
-            </tr>
-            <tr>
-                <td>Creator Cut</td>
-                <td>85% (Instant)</td>
-                <td>N/A</td>
-                <td>~15% (Royalties)</td>
-                <td>82–85%</td>
-                <td>70–92%</td>
-            </tr>
-        </tbody>
-    </table>
 </section>
 
 <!-- CTA -->
 <section class="cta-section" id="cta">
     <div class="cta-box">
-        <h2>We didn't just build a tool.<br><span class="gradient-text">We brought the creator economy back from the dead.</span></h2>
-        <p>While others moved on, we resurrect fan-creator intimacy at voice speed — no UI, no tax, pure impulse economy.</p>
+        <div class="section-label" style="margin-bottom: 24px;">The Resurrection</div>
+        <h2 class="cta-heading">We didn't build a tool.<br>We brought the creator economy<br><em>back from the dead.</em></h2>
+        <p class="cta-sub">While others moved on, we resurrect fan-creator intimacy at voice speed. No UI, no tax, pure impulse economy.</p>
         <div class="cta-actions">
-            <a href="#" class="btn-primary">Launch Your Hotline</a>
-            <a href="#" class="btn-secondary">Read the Docs</a>
+            <a href="#" class="btn-gold">Launch Your Hotline</a>
+            <a href="#" class="btn-ghost">Read the Docs</a>
         </div>
-        <div class="cta-badges">
-            <div class="cta-badge"><span class="dot sol"></span> Built on Solana</div>
-            <div class="cta-badge"><span class="dot aud"></span> Powered by Audius</div>
-            <div class="cta-badge"><span class="dot voom"></span> VoomCall Engine</div>
+        <div class="cta-partners">
+            <div class="cta-partner"><span class="cp-dot"></span> Built on Solana</div>
+            <div class="cta-partner"><span class="cp-dot"></span> Powered by Audius</div>
+            <div class="cta-partner"><span class="cp-dot"></span> VoomCall Engine</div>
         </div>
     </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-    <div class="footer-left">© 2026 Cashmere // VoomCall · The Resurrection of Creator Economy</div>
-    <div class="footer-right">
+    <div class="f-left">&#169; 2026 Cashmere &#215; VoomCall &mdash; Graveyard Hackathon</div>
+    <div class="f-right">
         <a href="#">GitHub</a>
         <a href="#">Audius</a>
         <a href="#">Solana</a>
-        <a href="#">Graveyard Hack</a>
     </div>
 </footer>
 
 <script>
-    // Generate waveform bars
-    const waveform = document.getElementById('waveform');
-    const colors = ['#9945ff', '#14f195', '#8b5cf6', '#06d6a0', '#ec4899'];
-    for (let i = 0; i < 40; i++) {
+    // Waveform
+    const wf = document.getElementById('waveform');
+    for (let i = 0; i < 50; i++) {
         const bar = document.createElement('div');
         bar.className = 'bar';
-        const h = 12 + Math.random() * 40;
+        const h = 8 + Math.random() * 42;
         bar.style.setProperty('--h', h + 'px');
-        bar.style.animationDelay = (Math.random() * 1.2) + 's';
-        bar.style.background = colors[i % colors.length];
-        bar.style.opacity = 0.6 + Math.random() * 0.4;
-        waveform.appendChild(bar);
+        bar.style.animationDelay = (Math.random() * 1.4) + 's';
+        // Gold to wine gradient
+        const t = i / 50;
+        const r = Math.round(212 + (139 - 212) * t);
+        const g = Math.round(168 + (34 - 168) * t);
+        const b = Math.round(83 + (82 - 83) * t);
+        bar.style.background = `rgb(${r},${g},${b})`;
+        bar.style.opacity = 0.5 + Math.random() * 0.5;
+        wf.appendChild(bar);
+    }
+
+    // Marquee
+    const items = [
+        'Solana Pay', 'Audius Integration', 'Zero-UI', 'Agentic Voice AI',
+        'Fan Passport', 'Instant Settlement', 'Creator Economy', '85% to Artist',
+        'VoomCall Engine', 'Graveyard Hackathon', 'On-Chain Social', 'DAO Governance'
+    ];
+    const mq = document.getElementById('marquee');
+    // Duplicate for seamless loop
+    for (let r = 0; r < 2; r++) {
+        items.forEach((item, i) => {
+            const span = document.createElement('span');
+            span.textContent = item;
+            if (i % 3 === 0) span.className = 'gold';
+            mq.appendChild(span);
+        });
     }
 </script>
 
