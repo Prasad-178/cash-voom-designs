@@ -1165,6 +1165,326 @@
 
         footer .footer-right a:hover { color: var(--text-primary); }
 
+        /* ===== CREATOR DAO ===== */
+        .dao-section {
+            max-width: 1280px;
+            margin: 0 auto 100px;
+            padding: 0 48px;
+        }
+
+        .dao-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .dao-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .dao-hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .dao-left {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dao-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            background: rgba(124,58,237,0.06);
+            border: 1px solid rgba(124,58,237,0.2);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+
+        .dao-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-purple);
+            animation: pulse 2s infinite;
+        }
+
+        .dao-left h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .dao-left .dao-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            max-width: 440px;
+        }
+
+        .dao-revenue-highlight {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: rgba(5,150,105,0.05);
+            border: 1px solid rgba(5,150,105,0.15);
+            border-radius: 14px;
+            margin-bottom: 28px;
+        }
+
+        .dao-revenue-highlight .rev-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(5,150,105,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .dao-revenue-highlight .rev-text .rev-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--solana-green);
+        }
+
+        .dao-revenue-highlight .rev-text .rev-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .dao-cta-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-dao {
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gradient-primary);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-dao:hover {
+            box-shadow: 0 4px 20px rgba(124,58,237,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-dao-outline {
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-dao-outline:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        /* DAO right side - visual */
+        .dao-right {
+            padding: 48px;
+            background: rgba(0,0,0,0.015);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .dao-split-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .dao-split-card .split-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .dao-split-bar {
+            display: flex;
+            height: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            gap: 2px;
+        }
+
+        .dao-split-bar .seg-artist {
+            flex: 85;
+            background: var(--gradient-primary);
+            border-radius: 8px 0 0 8px;
+        }
+
+        .dao-split-bar .seg-platform {
+            flex: 12;
+            background: var(--accent-blue);
+        }
+
+        .dao-split-bar .seg-dao {
+            flex: 3;
+            background: var(--accent-purple);
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+
+        .dao-split-legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .dao-split-legend .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .dao-split-legend .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dao-split-legend .legend-dot.artist { background: var(--solana-green); }
+        .dao-split-legend .legend-dot.platform { background: var(--accent-blue); }
+        .dao-split-legend .legend-dot.dao { background: var(--accent-purple); }
+
+        .dao-split-legend .legend-item strong {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* DAO benefits grid */
+        .dao-benefits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .dao-benefit {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .dao-benefit .ben-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .dao-benefit h4 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .dao-benefit p {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* DAO stats row */
+        .dao-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .dao-stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+
+        .dao-stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(124,58,237,0.2);
+        }
+
+        .dao-stat-card .ds-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dao-stat-card .ds-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .dao-stat-card .ds-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
         /* Sparkle */
         .sparkle {
             display: inline-block;
@@ -1188,6 +1508,7 @@
     <ul class="nav-links">
         <li><a href="#features">The Engine</a></li>
         <li><a href="#tracks">Tracks</a></li>
+        <li><a href="#dao">Creator DAO</a></li>
         <li><a href="#demo">Live Demo</a></li>
         <li><a href="#compare">Docs</a></li>
     </ul>
@@ -1443,6 +1764,94 @@
                 <h3>Relationship Memory</h3>
                 <p>Fan Passport persists across every interaction. The AI remembers purchase history, preferences, and conversation context — forever.</p>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- CREATOR DAO -->
+<section class="dao-section" id="dao">
+    <div class="section-title">
+        <h2>The <span class="gradient-text">Creator DAO</span></h2>
+        <p>Own a piece of the creator economy. DAO members earn passive revenue from every transaction on the network.</p>
+    </div>
+
+    <div class="dao-hero">
+        <div class="dao-hero-inner">
+            <div class="dao-left">
+                <div class="dao-badge">Now Open for Investment</div>
+                <h2>Earn From Every<br><span class="gradient-text">Transaction. Forever.</span></h2>
+                <p class="dao-desc">
+                    The Cashmere Creator DAO receives 3% of every transaction on the platform — tips, content unlocks, merch purchases, NFT drops. As the network grows, so does your share.
+                </p>
+                <div class="dao-revenue-highlight">
+                    <div class="rev-icon">◎</div>
+                    <div class="rev-text">
+                        <div class="rev-title">3% of Every Transaction</div>
+                        <div class="rev-sub">Automatically distributed to DAO token holders via Solana smart contracts</div>
+                    </div>
+                </div>
+                <div class="dao-cta-row">
+                    <a href="#" class="btn-dao">Join the DAO</a>
+                    <a href="#" class="btn-dao-outline">Read Governance Docs</a>
+                </div>
+            </div>
+
+            <div class="dao-right">
+                <div class="dao-split-card">
+                    <div class="split-title">Revenue Split per Transaction</div>
+                    <div class="dao-split-bar">
+                        <div class="seg-artist"></div>
+                        <div class="seg-platform"></div>
+                        <div class="seg-dao"></div>
+                    </div>
+                    <div class="dao-split-legend">
+                        <div class="legend-item"><span class="legend-dot artist"></span> <strong>85%</strong> Artist</div>
+                        <div class="legend-item"><span class="legend-dot platform"></span> <strong>12%</strong> Cashmere</div>
+                        <div class="legend-item"><span class="legend-dot dao"></span> <strong>3%</strong> Creator DAO</div>
+                    </div>
+                </div>
+
+                <div class="dao-benefits">
+                    <div class="dao-benefit">
+                        <div class="ben-icon">🗳</div>
+                        <h4>Governance Power</h4>
+                        <p>Vote on platform features, fee structures, and treasury allocation</p>
+                    </div>
+                    <div class="dao-benefit">
+                        <div class="ben-icon">💰</div>
+                        <h4>Passive Revenue</h4>
+                        <p>Earn from every transaction — automatically, on-chain, forever</p>
+                    </div>
+                    <div class="dao-benefit">
+                        <div class="ben-icon">🔓</div>
+                        <h4>Early Access</h4>
+                        <p>First look at new features, artist partnerships, and integrations</p>
+                    </div>
+                    <div class="dao-benefit">
+                        <div class="ben-icon">🛡</div>
+                        <h4>Transparent Treasury</h4>
+                        <p>Full on-chain visibility into every SOL flowing through the DAO</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dao-stats-row">
+        <div class="dao-stat-card">
+            <div class="ds-value">3%</div>
+            <div class="ds-label">Revenue to DAO</div>
+            <div class="ds-sub">From every transaction</div>
+        </div>
+        <div class="dao-stat-card">
+            <div class="ds-value">150ms</div>
+            <div class="ds-label">Auto-Distribution</div>
+            <div class="ds-sub">Instant Solana settlement</div>
+        </div>
+        <div class="dao-stat-card">
+            <div class="ds-value">100%</div>
+            <div class="ds-label">On-Chain</div>
+            <div class="ds-sub">Transparent & trustless</div>
         </div>
     </div>
 </section>
